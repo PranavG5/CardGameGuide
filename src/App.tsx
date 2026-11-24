@@ -5,6 +5,9 @@ import { ScrollToTop } from './components/Layout';
 import Practice from './pages/Practice';
 
 const Learn = lazy(() => import('./pages/Learn'));
+const PlaySetup = lazy(() => import('./pages/play/PlaySetup'));
+const PlayHoldem = lazy(() => import('./pages/play/PokerGame'));
+const PlayBlackjack = lazy(() => import('./pages/play/BlackjackGame'));
 const BjLearn = lazy(() => import('./pages/blackjack/Learn'));
 const BjChart = lazy(() => import('./pages/blackjack/Chart'));
 const BjPractice = lazy(() => import('./pages/blackjack/Practice'));
@@ -37,6 +40,10 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Practice />} />
             <Route path="/practice" element={<Navigate to="/" replace />} />
+            <Route path="/play" element={<PlaySetup />} />
+            <Route path="/play/holdem" element={<PlayHoldem />} />
+            <Route path="/play/blackjack" element={<PlayBlackjack />} />
+            <Route path="/play/*" element={<Navigate to="/play" replace />} />
             <Route path="/learn" element={<Learn />} />
             <Route path="/learn/:game" element={<Learn />} />
             <Route path="/blackjack" element={<Navigate to="/learn/blackjack" replace />} />

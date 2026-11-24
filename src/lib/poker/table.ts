@@ -50,6 +50,8 @@ export interface TableState {
   winners: Winner[];
   log: string[];
   startingStack: number;
+  /** Bots who go broke get a fresh stack (cash-game style). Off for knockout games. */
+  reloadBots: boolean;
 }
 
 export type Action = { type: 'fold' } | { type: 'check' } | { type: 'call' } | { type: 'raise'; to: number };
@@ -62,10 +64,15 @@ const BOTS: { name: string; style: BotStyle }[] = [
   { name: 'Eli', style: 'tight' },
 ];
 
-export function createTable(stack = 200, sb = 1, bb = 2): TableState {
+export interface TableOptions {
+  bots?: { name: string; style: BotStyle }[];
+  reloadBots?: boolean;
+}
+
+export function createTable(stack = 200, sb = 1, bb = 2, opts: TableOptions = {}): TableState {
   const seats: Seat[] = [
     blankSeat('You', true, 'tight', stack),
-    ...BOTS.map((b) => blankSeat(b.name, false, b.style, stack)),
+    ...(opts.bots ?? BOTS).map((b) => blankSeat(b.name, false, b.style, stack)),
   ];
   return {
     seats,
@@ -84,6 +91,7 @@ export function createTable(stack = 200, sb = 1, bb = 2): TableState {
     winners: [],
     log: [],
     startingStack: stack,
+    reloadBots: opts.reloadBots ?? true,
   };
 }
 
@@ -119,7 +127,7 @@ function post(t: TableState, i: number, amount: number) {
 export function startHand(prev: TableState): TableState {
   const t = clone(prev);
   // Bots who went broke reload so the table stays full.
-  for (const s of t.seats) if (!s.isHero && s.stack < t.bb) s.stack = t.startingStack;
+  if (t.reloadBots) for (const s of t.seats) if (!s.isHero && s.stack < t.bb) s.stack = t.startingStack;
   for (const s of t.seats) Object.assign(s, { hole: [], folded: s.stack <= 0, allIn: false, bet: 0, contributed: 0, acted: false, vpip: false, pfr: false, lastAction: '', showCards: false });
   t.button = next(t, t.button);
   while (t.seats[t.button].stack <= 0) t.button = next(t, t.button);

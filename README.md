@@ -5,6 +5,7 @@ A trainer for **Blackjack** and **Texas Hold'em**. No sign-up, no real money. Pr
 The site has two modes:
 
 - **Practice** (the home page, `/`): log on and get a completely random decision from either game, graded instantly with the reasoning and the math. Opening blackjack hands, hands after drawing, insurance and even money (with and without a count), table and bankroll choices, Hold'em preflop and flop/turn/river spots against simulated ranges, pot-odds calls and showdown reads. Filter by game, track your streak and accuracy, and jump to the lesson behind any mistake.
+- **Play** (`/play`): full games against bots, no stakes. Texas Hold'em knockout (up to 5 bots, rising blinds, last one with chips wins) or a blackjack tournament (you and up to 4 bots vs the dealer, most money after the last round wins). Before each game choose difficulty (easy, medium, hard bots), length, number of opponents and bot speed, plus coaching options: explain every hand you lose (each decision vs. the math, and whether it was a mistake or bad luck), flag mistakes as you play, or show the coach's tip on your turn. "Quick game" starts instantly with your last settings.
 - **Learn** (`/learn`): every lesson, chart, drill, full-table game and reference tool, organized into a guided path per game.
 
 ## What's inside Learn mode

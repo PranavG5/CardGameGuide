@@ -287,6 +287,13 @@ export default function Practice() {
                 <span className="small faint">{dailyDone ? `Done today: ${p.daily[today()]}/10` : 'Keep your streak alive'}</span>
               </span>
             </Link>
+            <Link to="/play" className="side-link">
+              <span className="sl-ico">🃏</span>
+              <span>
+                <strong>Play a full game</strong>
+                <span className="small faint">Hold'em or blackjack vs bots</span>
+              </span>
+            </Link>
             <Link to="/learn" className="side-link">
               <span className="sl-ico">📚</span>
               <span>

@@ -83,6 +83,41 @@ export function botAction(t: TableState, i: number): Action {
   return { type: 'fold' };
 }
 
+export type BotLevel = 'easy' | 'medium' | 'hard';
+
+/**
+ * Bot decision at a difficulty level.
+ * Easy bots are "calling stations": they rarely raise and call far too often.
+ * Medium bots play the standard mixed styles.
+ * Hard bots play the same logic with tight-aggressive styles (set at table creation)
+ * and never make the loose calls or limps medium bots sometimes make.
+ */
+export function botActionAt(t: TableState, i: number, level: BotLevel): Action {
+  const base = botAction(t, i);
+  const s = t.seats[i];
+  const L = legal(t, i);
+  const r = Math.random();
+  if (level === 'easy') {
+    const cheap = L.toCall <= Math.max(t.bb * 2, (s.stack + s.bet) * 0.2);
+    if (base.type === 'fold' && !L.canCheck && cheap && r < 0.55) return { type: 'call' };
+    if (base.type === 'raise' && r < 0.55) return L.canCheck ? { type: 'check' } : { type: 'call' };
+    return base;
+  }
+  if (level === 'hard') {
+    // Tighten up: no speculative calls of big bets without real equity.
+    if (base.type === 'call' && t.street !== 'preflop' && L.toCall > pot(t) * 0.9) {
+      const opps = opponentsOf(t, i);
+      const eq = equity(s.hole, t.board, opps.map(rangeOf), 300).equity;
+      if (eq < potOddsNeeded(pot(t), L.toCall) + 0.05) return { type: 'fold' };
+    }
+    // Occasionally bluff the river when checked to, so they can't be read as "bet = strong".
+    if (t.street === 'river' && L.canCheck && L.canRaise && base.type === 'check' && r < 0.12) {
+      return { type: 'raise', to: clampTo(t, i, potBetTo(t, 0.6)) };
+    }
+  }
+  return base;
+}
+
 export interface Coach {
   action: 'fold' | 'check' | 'call' | 'raise';
   /** Suggested raise target, if raising. */
@@ -149,7 +184,7 @@ export function coachAdvice(t: TableState, i: number): Coach {
     madeHand: made.label,
     draw: hasDraw ? `${draw!.label} (${draw!.outs.length} outs)` : undefined,
   };
-  const eqLine = `Estimated win chance: about ${pct(eq)} against ${opps.length} opponent${opps.length > 1 ? 's' : ''}' likely hands.`;
+  const eqLine = `Estimated win chance: about ${pct(eq)} against ${opps.length === 1 ? "your opponent's" : `${opps.length} opponents'`} likely hands.`;
   if (L.canCheck) {
     if (L.canRaise && eq >= Math.max(0.5, fair + 0.25)) {
       const to = clampTo(t, i, potBetTo(t, 0.66));

@@ -17,8 +17,9 @@ interface PageProps {
 }
 
 /** Which top-level mode a path belongs to, for highlighting the nav. */
-export function modeOf(pathname: string): 'practice' | 'learn' | 'stats' | 'settings' {
+export function modeOf(pathname: string): 'practice' | 'play' | 'learn' | 'stats' | 'settings' {
   if (pathname === '/' || pathname.startsWith('/daily')) return 'practice';
+  if (pathname === '/play' || pathname.startsWith('/play/')) return 'play';
   if (pathname.startsWith('/progress')) return 'stats';
   if (pathname.startsWith('/settings')) return 'settings';
   return 'learn';
@@ -26,6 +27,7 @@ export function modeOf(pathname: string): 'practice' | 'learn' | 'stats' | 'sett
 
 const NAV = [
   { to: '/', mode: 'practice', label: 'Practice', icon: '🎯' },
+  { to: '/play', mode: 'play', label: 'Play', icon: '🃏' },
   { to: '/learn', mode: 'learn', label: 'Learn', icon: '📚' },
   { to: '/progress', mode: 'stats', label: 'Stats', icon: '📈' },
   { to: '/settings', mode: 'settings', label: 'Settings', icon: '⚙️' },
@@ -62,7 +64,7 @@ export function Page({ title, back, wide, children, cheat, mainClass }: PageProp
           </Link>
           {title && <div className="title">{title}</div>}
           <nav className="modenav" aria-label="Modes">
-            {NAV.slice(0, 2).map((n) => (
+            {NAV.slice(0, 3).map((n) => (
               <NavLink key={n.to} to={n.to} className={mode === n.mode ? 'on' : ''}>
                 {n.label}
               </NavLink>
