@@ -149,7 +149,7 @@ export default function PokerPlay() {
   const showCoach = coachOn || peek;
 
   return (
-    <Page title="Hold'em table" back="/poker" cheat="poker" wide>
+    <Page title="Hold'em table" back="/learn/poker" cheat="poker" wide>
       <div className="row between">
         <span className="pill">Blinds $1/$2 · Hand #{t.handNo}</span>
         <label className="pill" style={{ cursor: 'pointer' }}>

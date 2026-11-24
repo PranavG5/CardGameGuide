@@ -8,6 +8,9 @@ import { POSITION_INFO, type Position } from '../lib/poker/preflop';
 import { CATEGORY_NAME, type Category } from '../lib/poker/evaluator';
 
 const MODULES: { id: string; name: string; to: string }[] = [
+  { id: 'bj-midhand', name: 'Blackjack: hands after drawing', to: '/?game=blackjack' },
+  { id: 'bj-insurance', name: 'Blackjack: insurance & even money', to: '/?game=blackjack' },
+  { id: 'bj-smarts', name: 'Blackjack: table smarts', to: '/?game=blackjack' },
   { id: 'bj-practice', name: 'Blackjack practice hands', to: '/blackjack/practice' },
   { id: 'bj-drill', name: 'Blackjack speed drill', to: '/blackjack/drill' },
   { id: 'bj-play', name: 'Blackjack table decisions', to: '/blackjack/play' },
@@ -33,6 +36,8 @@ export function spotLabel(key: string): { text: string; to: string } | null {
     const hand = a === 'hard' ? `Hard ${b}` : a === 'soft' ? `Soft ${b} (A,${Number(b) - 11})` : `Pair of ${b === '11' ? 'Aces' : b + 's'}`;
     return { text: `${hand} vs dealer ${up}`, to: '/blackjack/practice' };
   }
+  if (kind === 'bjm') return { text: `${a === 'soft' ? 'Soft' : 'Hard'} ${b} after drawing vs dealer ${upLabel(Number(c))}`, to: '/?game=blackjack' };
+  if (kind === 'bji') return { text: a === 'even' ? 'Even money with blackjack' : a.startsWith('count') ? 'Insurance with a true count' : 'Insurance offers', to: '/blackjack/learn?l=bj-rules' };
   if (kind === 'pf') return { text: `${a} in ${POSITION_INFO[b as Position]?.name.toLowerCase()}, ${SCEN[c]}`, to: '/poker/preflop' };
   if (kind === 'tier') return { text: `Which group is ${a}?`, to: '/poker/starting-hands' };
   if (kind === 'rk') {
@@ -47,13 +52,13 @@ export function spotLabel(key: string): { text: string; to: string } | null {
 export default function ProgressPage() {
   const p = useProgress();
   const lvl = levelInfo(p.xp);
-  const weak = [...weakSpots('bj:'), ...weakSpots('pf:'), ...weakSpots('tier:'), ...weakSpots('rk:'), ...weakSpots('nh'), ...weakSpots('sd:')]
+  const weak = [...weakSpots('bj:'), ...weakSpots('bjm:'), ...weakSpots('bji:'), ...weakSpots('pf:'), ...weakSpots('tier:'), ...weakSpots('rk:'), ...weakSpots('nh'), ...weakSpots('sd:')]
     .map((k) => ({ k, l: spotLabel(k), s: p.spots[k] }))
     .filter((x) => x.l)
     .slice(0, 12);
   const used = MODULES.filter((m) => p.modules[m.id]?.a);
   return (
-    <Page title="Your progress" back="/">
+    <Page title="Your stats">
       <div className="panel">
         <div className="row between">
           <div>
@@ -125,6 +130,10 @@ export default function ProgressPage() {
       <div className="section-title">Personal bests</div>
       <div className="panel">
         <div className="row between">
+          <span>🎯 Practice mode: best run</span>
+          <strong>{p.best['practice-run'] ?? '-'}</strong>
+        </div>
+        <div className="row between mt">
           <span>⚡ Blackjack speed drill</span>
           <strong>{p.best['bj-drill'] ?? '-'}</strong>
         </div>

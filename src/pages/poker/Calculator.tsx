@@ -82,7 +82,7 @@ export default function Calculator() {
   );
 
   return (
-    <Page title="Odds calculator" back="/poker" cheat="poker">
+    <Page title="Odds calculator" back="/learn/poker" cheat="poker">
       <p className="muted small">Tap a slot, then pick a card. Tap a placed card to remove it. Results update automatically.</p>
       <div className="felt stack" style={{ gap: 10 }}>
         <div className="row between">

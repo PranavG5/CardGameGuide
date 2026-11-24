@@ -148,7 +148,7 @@ export default function BlackjackPlay() {
     ) : null;
 
   return (
-    <Page title="Blackjack table" back="/blackjack" cheat="blackjack">
+    <Page title="Blackjack table" back="/learn/blackjack" cheat="blackjack">
       <div className="row between mb">
         <span className="pill" style={{ fontSize: '0.95rem' }}>
           💵 {money(s.bankroll)}

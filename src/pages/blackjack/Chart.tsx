@@ -11,7 +11,7 @@ export default function BlackjackChart() {
     if (!getProgress().lessons['bj-chart-seen']) completeLesson('bj-chart-seen');
   }, []);
   return (
-    <Page title="Basic strategy chart" back="/blackjack">
+    <Page title="Basic strategy chart" back="/learn/blackjack">
       <p className="muted">
         This chart shows the best play for every hand. Find your hand on the left, the dealer's upcard across the top, and do what the square says.
       </p>

@@ -18,7 +18,7 @@ export default function Draws() {
   const what = useCallback(() => drawQuestion(), []);
   const outs = useCallback(() => outsQuestion(), []);
   return (
-    <Page title="Draws & outs" back="/poker" cheat="poker">
+    <Page title="Draws & outs" back="/learn/poker" cheat="poker">
       <div className="row center mb">
         <Seg
           value={tab}

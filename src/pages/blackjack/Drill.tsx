@@ -9,7 +9,7 @@ export default function BlackjackDrill() {
   const rules = { h17: settings.h17, surrender: settings.surrender, das: settings.das };
   const next = useCallback((focus: boolean) => bjQuestion(rules, focus), [rules.h17, rules.surrender, rules.das]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <Page title="Speed drill" back="/blackjack" cheat="blackjack">
+    <Page title="Speed drill" back="/learn/blackjack" cheat="blackjack">
       <QuizRunner
         module="bj-drill"
         mode="timed"

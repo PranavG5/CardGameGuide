@@ -20,7 +20,7 @@ export default function BlackjackOdds() {
     { name: 'Standing on soft 18 vs 10', good: 'Hit', bad: 'Stand', cost: (() => { const e = startingEVs(11, 7, 10, rules); return e.hit - e.stand; })() },
   ];
   return (
-    <Page title="Why the chart works" back="/blackjack" cheat="blackjack">
+    <Page title="Why the chart works" back="/learn/blackjack" cheat="blackjack">
       <p className="muted">
         The dealer has no choices: hit until 17. So each upcard leads to a predictable spread of final totals. Here's where the dealer ends up (after
         checking for blackjack), under your current rules.

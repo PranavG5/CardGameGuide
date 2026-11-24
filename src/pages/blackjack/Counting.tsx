@@ -151,7 +151,7 @@ export default function Counting() {
   const [tab, setTab] = useState<'learn' | 'values' | 'running'>('learn');
   const next = useCallback(() => valueQuestion(), []);
   return (
-    <Page title="Card counting basics" back="/blackjack" cheat="blackjack">
+    <Page title="Card counting basics" back="/learn/blackjack" cheat="blackjack">
       <div className="row center mb">
         <Seg
           value={tab}

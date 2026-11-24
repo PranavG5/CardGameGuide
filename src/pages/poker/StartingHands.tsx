@@ -37,7 +37,7 @@ export default function StartingHands() {
   const selTier = sel ? tierOfCode(sel) : 6;
 
   return (
-    <Page title="Starting hands" back="/poker" cheat="poker">
+    <Page title="Starting hands" back="/learn/poker" cheat="poker">
       <div className="row center mb">
         <Seg value={tab} onChange={setTab} options={[{ value: 'chart', label: 'Chart' }, { value: 'quiz', label: 'Memory quiz' }]} />
       </div>

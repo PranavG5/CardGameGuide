@@ -82,7 +82,7 @@ export default function Glossary() {
   const [game, setGame] = useState<'all' | Game>('all');
   const list = TERMS.filter((t) => (game === 'all' || t.game === game) && (t.term + ' ' + t.def).toLowerCase().includes(q.toLowerCase())).sort((a, b) => a.term.localeCompare(b.term));
   return (
-    <Page title="Glossary" back="/">
+    <Page title="Glossary" back="/learn">
       <div className="stack">
         <input type="search" placeholder="Search terms…" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="row center">

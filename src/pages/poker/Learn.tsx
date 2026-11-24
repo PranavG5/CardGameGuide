@@ -387,7 +387,7 @@ const LESSONS: Lesson[] = [
 
 export default function PokerLearn() {
   return (
-    <Page title="Hold'em lessons" back="/poker" cheat="poker">
+    <Page title="Hold'em lessons" back="/learn/poker" cheat="poker">
       <LessonBook lessons={LESSONS} afterAll={{ to: '/poker/rankings', label: 'Next: hand rankings' }} />
     </Page>
   );

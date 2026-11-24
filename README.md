@@ -1,6 +1,15 @@
 # Card Game Guide
 
-A fast, low-friction trainer for new **Blackjack** and **Texas Hold'em** players. No sign-up, no real money. Progress is saved in the browser.
+A trainer for **Blackjack** and **Texas Hold'em**. No sign-up, no real money. Progress is saved in the browser.
+
+The site has two modes:
+
+- **Practice** (the home page, `/`): log on and get a completely random decision from either game, graded instantly with the reasoning and the math. Opening blackjack hands, hands after drawing, insurance and even money (with and without a count), table and bankroll choices, Hold'em preflop and flop/turn/river spots against simulated ranges, pot-odds calls and showdown reads. Filter by game, track your streak and accuracy, and jump to the lesson behind any mistake.
+- **Learn** (`/learn`): every lesson, chart, drill, full-table game and reference tool, organized into a guided path per game.
+
+## What's inside Learn mode
+
+**Blackjack** and **Texas Hold'em** players. No sign-up, no real money. Progress is saved in the browser.
 
 ## What's inside
 

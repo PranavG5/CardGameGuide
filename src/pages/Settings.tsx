@@ -9,7 +9,7 @@ export default function Settings() {
   const s = p.settings;
   const [confirm, setConfirm] = useState(false);
   return (
-    <Page title="Settings" back="/">
+    <Page title="Settings">
       <div className="section-title">Cards</div>
       <div className="panel">
         <label className="switch">

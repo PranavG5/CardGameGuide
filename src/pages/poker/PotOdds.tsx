@@ -18,7 +18,7 @@ export default function PotOdds() {
   const price = useCallback(() => priceQuestion(), []);
   const decide = useCallback(() => callFoldQuestion(), []);
   return (
-    <Page title="Pot odds" back="/poker" cheat="poker">
+    <Page title="Pot odds" back="/learn/poker" cheat="poker">
       <div className="row center mb">
         <Seg
           value={tab}

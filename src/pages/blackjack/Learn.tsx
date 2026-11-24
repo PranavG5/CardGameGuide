@@ -440,7 +440,7 @@ function lessons(h17: boolean): Lesson[] {
 export default function BlackjackLearn() {
   const { settings } = useProgress();
   return (
-    <Page title="Blackjack lessons" back="/blackjack" cheat="blackjack">
+    <Page title="Blackjack lessons" back="/learn/blackjack" cheat="blackjack">
       <LessonBook lessons={lessons(settings.h17)} afterAll={{ to: '/blackjack/chart', label: 'Next: see the strategy chart' }} />
     </Page>
   );

@@ -10,7 +10,7 @@ export default function Preflop() {
   const mode = params.get('mode') === 'sprint' ? 'sprint' : 'practice';
   const next = useCallback((f: boolean) => preflopQuestion(f), []);
   return (
-    <Page title="Preflop practice" back="/poker" cheat="poker">
+    <Page title="Preflop practice" back="/learn/poker" cheat="poker">
       <div className="row center mb">
         <Seg
           value={mode}

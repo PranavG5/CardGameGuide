@@ -1,10 +1,10 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ScrollToTop } from './components/Layout';
-import Home from './pages/Home';
+import Practice from './pages/Practice';
 
-const BjHub = lazy(() => import('./pages/blackjack/Hub'));
+const Learn = lazy(() => import('./pages/Learn'));
 const BjLearn = lazy(() => import('./pages/blackjack/Learn'));
 const BjChart = lazy(() => import('./pages/blackjack/Chart'));
 const BjPractice = lazy(() => import('./pages/blackjack/Practice'));
@@ -12,7 +12,6 @@ const BjDrill = lazy(() => import('./pages/blackjack/Drill'));
 const BjPlay = lazy(() => import('./pages/blackjack/Play'));
 const BjCounting = lazy(() => import('./pages/blackjack/Counting'));
 const BjOdds = lazy(() => import('./pages/blackjack/Odds'));
-const PkHub = lazy(() => import('./pages/poker/Hub'));
 const PkLearn = lazy(() => import('./pages/poker/Learn'));
 const PkRankings = lazy(() => import('./pages/poker/Rankings'));
 const PkStarting = lazy(() => import('./pages/poker/StartingHands'));
@@ -34,10 +33,13 @@ export default function App() {
     <>
       <ScrollToTop />
       <ErrorBoundary>
-        <Suspense fallback={<div className="center muted" style={{ padding: 60 }}>Shuffling…</div>}>
+        <Suspense fallback={<div className="loading-screen"><div className="loader" aria-hidden /><span>Shuffling…</span></div>}>
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/blackjack" element={<BjHub />} />
+            <Route path="/" element={<Practice />} />
+            <Route path="/practice" element={<Navigate to="/" replace />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:game" element={<Learn />} />
+            <Route path="/blackjack" element={<Navigate to="/learn/blackjack" replace />} />
             <Route path="/blackjack/learn" element={<BjLearn />} />
             <Route path="/blackjack/chart" element={<BjChart />} />
             <Route path="/blackjack/practice" element={<BjPractice />} />
@@ -45,7 +47,7 @@ export default function App() {
             <Route path="/blackjack/play" element={<BjPlay />} />
             <Route path="/blackjack/counting" element={<BjCounting />} />
             <Route path="/blackjack/odds" element={<BjOdds />} />
-            <Route path="/poker" element={<PkHub />} />
+            <Route path="/poker" element={<Navigate to="/learn/poker" replace />} />
             <Route path="/poker/learn" element={<PkLearn />} />
             <Route path="/poker/rankings" element={<PkRankings />} />
             <Route path="/poker/starting-hands" element={<PkStarting />} />

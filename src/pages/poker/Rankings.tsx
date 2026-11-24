@@ -15,7 +15,7 @@ export default function Rankings() {
   const name5 = useCallback((f: boolean) => nameHandQuestion(f, false), []);
   const name7 = useCallback((f: boolean) => nameHandQuestion(f, true), []);
   return (
-    <Page title="Hand rankings" back="/poker" cheat="poker">
+    <Page title="Hand rankings" back="/learn/poker" cheat="poker">
       <div className="row center mb">
         <Seg
           value={tab}
